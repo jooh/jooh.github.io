@@ -119,6 +119,7 @@ STATIC_PATHS = [
     "extra/site-brand",
     "extra/CNAME",
     "extra/favicon.ico",
+    "extra/robots.txt",
     "images",
     "extra/custom.css",
     "extra/admin/index.html",
@@ -128,6 +129,7 @@ STATIC_PATHS = [
 EXTRA_PATH_METADATA = {
     "extra/CNAME": {"path": "CNAME"},
     "extra/favicon.ico": {"path": "favicon.ico"},
+    "extra/robots.txt": {"path": "robots.txt"},
     "extra/custom.css": {"path": "custom.css"},
     "extra/admin/index.html": {"path": "admin/index.html"},
     "extra/admin/config.yml": {"path": "admin/config.yml"},
