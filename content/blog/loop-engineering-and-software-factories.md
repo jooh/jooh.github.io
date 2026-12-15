@@ -1,9 +1,9 @@
 ---
 Title: From prompts to loop engineering
-Date: 2026-11-07 21:23
+Date: 2026-12-15 08:36
 Status: draft
 Tags: agents, software engineering
-Summary: Working with agents at increasing levels of abstraction
+Summary: 2026 was all about working with agents at increasing levels of abstraction
 ---
 
 Working with coding agents is a skill. Here are the levels I progressed through over the last year.
