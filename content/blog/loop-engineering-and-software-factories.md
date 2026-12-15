@@ -55,9 +55,9 @@ flowchart TD
     ci -->|Yes| merge[Publish and merge]
 ```
 
-This works well enough when the coordinating model is late 2026 frontier. But it's a bit like asking the LLM to perform arithmetic by chain of thought rather than giving it access to a calculator in a tool call. The model will follow your prompt reasonably well most of the time but there is no real guarantee that it will observe the intended development cycle exactly. You might worry in particular that if the task is a large one and the coordinating agent starts running out of context, it could forget an important check like running the review agent before proceeding to PR.
+This works well enough when the coordinating model is late 2026 frontier. But it's a bit like asking the LLM to perform arithmetic by chain of thought rather than giving it access to a calculator in a tool call. The model will follow your prompt reasonably well most of the time but [there is no real guarantee](https://news.ycombinator.com/item?id=50872677) that it will observe the intended development cycle exactly. You might worry in particular that if the task is a large one and the coordinating agent starts running out of context, it could forget an important check like running the review agent before proceeding to PR.
 
-It can also be tricky to control token usage when working this way with subagents. Both Codex and Claude will burn through your limits in no time if you don't take steps to ensure the sub agents are simpler models, and that the loops won't churn excessively (it can be helpful to instruct the model that the review-fix loop must end after 3 rounds for example).
+It can also be tricky to control token usage when working this way with subagents. Both Codex and Claude will burn through your limits in no time if you don't take steps to ensure the subagents are simpler models, and that the loops won't churn excessively (it can be helpful to instruct the model that the review-fix loop must end after 3 rounds for example).
 
 If we want to be able to trust these larger development pipelines we need to get away from prompting and move to a structured orchestration of the development process, but this is where things get hairy.
 
