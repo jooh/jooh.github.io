@@ -1,8 +1,8 @@
 ---
-Title: From prompts to loop engineering
+Title: From prompts to loop engineering and back
 Date: 2026-12-15 08:36
 Status: draft
-Tags: agents, software engineering
+Tags: agents, software engineering, AI, loop engineering, skills, software factory
 Summary: 2026 was all about working with agents at increasing levels of abstraction
 ---
 
