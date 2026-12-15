@@ -34,7 +34,7 @@
 
     <link href="https://www.johancarlin.com/theme/css/pygments/solarized-light.css" rel="stylesheet">
     <link rel="stylesheet" href="https://www.johancarlin.com/theme/css/style.css" type="text/css"/>
-        <link href="https://www.johancarlin.com/custom.css?v=1485f02" rel="stylesheet">
+        <link href="https://www.johancarlin.com/custom.css?v=d2bf449" rel="stylesheet">
 
         <link href="https://www.johancarlin.com/feeds/all.atom.xml" type="application/atom+xml" rel="alternate"
               title="Johan Carlin ATOM Feed"/>
@@ -96,7 +96,7 @@ Johan Carlin            </a>
     </span>
           <span class="label label-default">Modified</span>
             <span class="modified">
-                <i class="fa fa-calendar"></i><time datetime="2026-12-14T09:06:22.240761+00:00"> 14 December 2026</time>
+                <i class="fa fa-calendar"></i><time datetime="2026-12-15T07:20:46.320955+00:00"> 15 December 2026</time>
             </span>
 
 
@@ -144,8 +144,8 @@ flowchart TD
     ci --&gt;|No| repair[Fix CI]
     repair --&gt; review
     ci --&gt;|Yes| merge[Publish and merge]</div>
-<p>This works well enough when the coordinating model is late 2026 frontier. But it's a bit like asking the LLM to perform arithmetic by chain of thought rather than giving it access to a calculator in a tool call. The model will follow your prompt reasonably well most of the time but there is no real guarantee that it will observe the intended development cycle exactly. You might worry in particular that if the task is a large one and the coordinating agent starts running out of context, it could forget an important check like running the review agent before proceeding to PR.</p>
-<p>It can also be tricky to control token usage when working this way with subagents. Both Codex and Claude will burn through your limits in no time if you don't take steps to ensure the sub agents are simpler models, and that the loops won't churn excessively (it can be helpful to instruct the model that the review-fix loop must end after 3 rounds for example).</p>
+<p>This works well enough when the coordinating model is late 2026 frontier. But it's a bit like asking the LLM to perform arithmetic by chain of thought rather than giving it access to a calculator in a tool call. The model will follow your prompt reasonably well most of the time but <a href="https://news.ycombinator.com/item?id=50872677">there is no real guarantee</a> that it will observe the intended development cycle exactly. You might worry in particular that if the task is a large one and the coordinating agent starts running out of context, it could forget an important check like running the review agent before proceeding to PR.</p>
+<p>It can also be tricky to control token usage when working this way with subagents. Both Codex and Claude will burn through your limits in no time if you don't take steps to ensure the subagents are simpler models, and that the loops won't churn excessively (it can be helpful to instruct the model that the review-fix loop must end after 3 rounds for example).</p>
 <p>If we want to be able to trust these larger development pipelines we need to get away from prompting and move to a structured orchestration of the development process, but this is where things get hairy.</p>
 <h2>Level 4: The software factory?</h2>
 <p>To overcome the limitations of prompting we're going to need to <strong>turn the loop inside out</strong>. Instead of a harness orchestrating we are going to develop an orchestrator of harness invocations. We're probably going to have a backlog where the user writes tickets at a high level. Agents will pick up the tickets, refine them, create tasks, plan, execute, and deliver entire features on a silver platter to production. You can call this a software factory or loop engineering.</p>
@@ -232,7 +232,7 @@ flowchart TD
          <div class="col-xs-10">&copy; 2026 Johan Carlin
             &middot; Powered by <a href="https://github.com/getpelican/pelican-themes/tree/master/pelican-bootstrap3" target="_blank">pelican-bootstrap3</a>,
             <a href="http://docs.getpelican.com/" target="_blank">Pelican</a>,
-            <a href="http://getbootstrap.com" target="_blank">Bootstrap</a>              <p><small>version <a href="https://github.com/jooh/jooh.github.io/commit/1485f02">1485f02</a></small></p>
+            <a href="http://getbootstrap.com" target="_blank">Bootstrap</a>              <p><small>version <a href="https://github.com/jooh/jooh.github.io/commit/d2bf449">d2bf449</a></small></p>
          </div>
          <div class="col-xs-2"><p class="pull-right"><i class="fa fa-arrow-up"></i> <a href="#">Back to top</a></p></div>
       </div>
