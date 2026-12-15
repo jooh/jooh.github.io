@@ -34,7 +34,7 @@
 
     <link href="https://www.johancarlin.com/theme/css/pygments/solarized-light.css" rel="stylesheet">
     <link rel="stylesheet" href="https://www.johancarlin.com/theme/css/style.css" type="text/css"/>
-        <link href="https://www.johancarlin.com/custom.css?v=21bae72" rel="stylesheet">
+        <link href="https://www.johancarlin.com/custom.css?v=d67d876" rel="stylesheet">
 
         <link href="https://www.johancarlin.com/feeds/all.atom.xml" type="application/atom+xml" rel="alternate"
               title="Johan Carlin ATOM Feed"/>
@@ -96,7 +96,7 @@ Johan Carlin            </a>
     </span>
           <span class="label label-default">Modified</span>
             <span class="modified">
-                <i class="fa fa-calendar"></i><time datetime="2026-12-15T07:32:38.473027+00:00"> 15 December 2026</time>
+                <i class="fa fa-calendar"></i><time datetime="2026-12-15T07:36:56.801468+00:00"> 15 December 2026</time>
             </span>
 
 
@@ -149,8 +149,8 @@ flowchart TD
 <p>If we want to be able to trust these larger development pipelines we need to get away from prompting and move to a structured orchestration of the development process, but this is where things get hairy.</p>
 <h2>Level 4: The software factory?</h2>
 <p>To overcome the limitations of prompting we might be tempted to <strong>turn the loop inside out</strong>. Instead of a harness orchestrating we are going to develop an orchestrator of harness invocations. We're probably going to have a backlog where the user writes tickets at a high level. Agents will pick up the tickets, refine them, create tasks, plan, execute, and deliver entire features on a silver platter to production. You can call this a software factory or loop engineering.</p>
-<p>Honestly, my personal GitHub is a ghost town of failed attempts to build <a href="">gas towns</a> of this nature. There was the one built in straight Python on pydantic.AI. There was the one using only shell scripts and GNU Make for orchestration. There were attempts to wrangle persistent execution engines like Temporal and DBOS. They're all technically viable solutions to different extents, but they share a common problem. They did not succeed in replacing the <em>awesome</em> chat UX that ChatGPT first pioneered with something that makes it possible to build faster without completely losing control. In the end I keep coming back to prompting in an interactive coding harness.</p>
-<p>That's not to say factories can't be useful. It's how some large software projects are built now (<a href="https://claude.com/resources/articles/running-an-ai-native-engineering-org">how the Claude Code team works</a>). It just doesn't work well with greenfields development in my experience.</p>
+<p>Honestly, my personal GitHub is a ghost town of failed attempts to build <strong><a href="https://yegge.ai/essays/the-shape-of-things-to-come/?hl=en-GB">gas towns</a></strong> of this nature. There was the one built in straight Python on pydantic.AI. There was the one using only shell scripts and GNU Make for orchestration. There were attempts to wrangle persistent execution engines like Temporal and DBOS. They're all technically viable solutions to different extents, but they share a common problem. They did not succeed in replacing the <em>awesome</em> chat UX that ChatGPT first pioneered with something that makes it possible to build faster without completely losing control. In the end I keep coming back to prompting in an interactive coding harness.</p>
+<p>That's not to say factories can't be useful. It's how some <a href="https://claude.com/resources/articles/running-an-ai-native-engineering-org">large software projects</a> are built now. It just doesn't work well with greenfields development in my experience.</p>
 <h2>What's next</h2>
 <p>I'm not sure yet where this is going. Building software is an intrinsically iterative and interactive process. There seems to be no getting away from chat UIs for driving the primary agentic loop but maybe you can combine this with basic quality gates by delegating reviewing and merging PRs to external agents over MCP. Or that's the holidays project anyway...</p>
             </div>
@@ -234,7 +234,7 @@ flowchart TD
          <div class="col-xs-10">&copy; 2026 Johan Carlin
             &middot; Powered by <a href="https://github.com/getpelican/pelican-themes/tree/master/pelican-bootstrap3" target="_blank">pelican-bootstrap3</a>,
             <a href="http://docs.getpelican.com/" target="_blank">Pelican</a>,
-            <a href="http://getbootstrap.com" target="_blank">Bootstrap</a>              <p><small>version <a href="https://github.com/jooh/jooh.github.io/commit/21bae72">21bae72</a></small></p>
+            <a href="http://getbootstrap.com" target="_blank">Bootstrap</a>              <p><small>version <a href="https://github.com/jooh/jooh.github.io/commit/d67d876">d67d876</a></small></p>
          </div>
          <div class="col-xs-2"><p class="pull-right"><i class="fa fa-arrow-up"></i> <a href="#">Back to top</a></p></div>
       </div>
