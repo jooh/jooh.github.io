@@ -38,7 +38,7 @@
 
     <link href="https://www.johancarlin.com/theme/css/pygments/solarized-light.css" rel="stylesheet">
     <link rel="stylesheet" href="https://www.johancarlin.com/theme/css/style.css" type="text/css"/>
-        <link href="https://www.johancarlin.com/custom.css?v=bd03875" rel="stylesheet">
+        <link href="https://www.johancarlin.com/custom.css?v=d8264d9" rel="stylesheet">
 
         <link href="https://www.johancarlin.com/feeds/all.atom.xml" type="application/atom+xml" rel="alternate"
               title="Johan Carlin ATOM Feed"/>
@@ -100,7 +100,7 @@ Johan Carlin            </a>
     </span>
           <span class="label label-default">Modified</span>
             <span class="modified">
-                <i class="fa fa-calendar"></i><time datetime="2026-12-20T08:59:22.495248+00:00"> 20 December 2026</time>
+                <i class="fa fa-calendar"></i><time datetime="2026-12-20T09:58:03.751532+00:00"> 20 December 2026</time>
             </span>
 
 
@@ -131,7 +131,7 @@ Johan Carlin            </a>
 <p>When it's time to build, a prompt like <strong><a href="https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/">use red/green TDD</a></strong> helps ensure the model won't write completely broken code. Again, at the frontier this seems less crucial in late 2026 but this is largely because the model adapts to the repo context. It will write tests in an empty repo without prompting, and will then keep adding to the test suite as it builds. Take the model to a less well-maintained repo without tests and even Opus 5.5 will cheerfully churn out untested code.</p>
 <p>The next thing you might hit on is doing a <strong>review</strong> pass after development is done. Clear the context first or the model might exhibit an all too human attachment to its own work. </p>
 <p>Then you ask the model to fix the issues, clear the context and go again. And you marvel at how many P0 and P1's it keeps finding. You end up in a review-fix loop that can churn for a while. It helps to instruct the model to only report P1 and above, and to only report issues in the current diff.</p>
-<p>But all this reduces your contribution to a meat proxy. You clear the context, type a review prompt, wait for the result. Tell the model to fix the issues. And you keep going again. Sure you're going a factor or two faster than without AI but surely this can be improved?</p>
+<p>But all this reduces your contribution to a <strong>meat proxy</strong>. You clear the context, type a review prompt, wait for the result. Tell the model to fix the issues. And you go again. You're building a factor or two faster than without AI but surely this can be improved?</p>
 <h2>Level 2: Structured prompting and subagents</h2>
 <p><strong>Subagents</strong> make it possible to get out of manually prompting and managing session state. Because the subagents start in fresh sessions, the decision whether to clear context boils down to whether you should have the primary harness dispatch a subagent.</p>
 <p>If you delegate all work to subagents your primary ends up in a coordinator role, dispatching builders, reviewers, and so on and inspecting their reported results. There is a potential speedup here but honestly I don't often see it in practice. The benefit of subagents I see is instead that it helps the agent work at a higher level of abstraction, where the coordinator can take care of a larger chunk of work without getting stuck in the weeds and running out of context window.</p>
@@ -160,7 +160,7 @@ flowchart TD
 <p>It can also be tricky to control token usage when working this way with subagents. Both Codex and Claude will burn through your limits in no time if you don't take steps to ensure the subagents are simpler models, and that the loops won't churn excessively (it can be helpful to instruct the model that the review-fix loop must end after 3 rounds for example).</p>
 <p>If we want to be able to trust these larger development pipelines we need to get away from prompting and move to a structured orchestration of the development process, but this is where things get hairy.</p>
 <h2>Level 4: The software factory?</h2>
-<p>To overcome the limitations of prompting we might be tempted to <strong>turn the loop inside out</strong>. Instead of a harness orchestrating we are going to develop an orchestrator of harness invocations. We're probably going to have a backlog where the user writes tickets at a high level. Agents will pick up the tickets, refine them, create tasks, plan, execute, review, merge, and deliver entire features on a silver platter to production. You can call this a software factory or loop engineering.</p>
+<p>To overcome the limitations of prompting we might be tempted to <strong>turn the loop inside out</strong>. Instead of a primary harness orchestrating subagents we are going to develop an orchestrator of harness invocations. We're probably going to have a backlog where the user writes tickets at a high level. Agents will pick up the tickets, refine them, create tasks, plan, execute, review, merge, and deliver entire features on a silver platter to production. You can call this a software factory or loop engineering.</p>
 <p>Honestly, my personal GitHub is a ghost town of failed attempts to build <strong><a href="https://yegge.ai/essays/the-shape-of-things-to-come/?hl=en-GB">gas towns</a></strong> of this nature. There was the one built in straight Python on pydantic.AI. There was the one using only shell scripts and GNU Make for orchestration. There were attempts to wrangle durable execution engines like Temporal and DBOS. They're all technically viable solutions to different extents, but they share a common problem. They did not succeed in replacing the <em>awesome</em> chat UX that ChatGPT first pioneered with something that makes it possible to build faster without completely losing control. In the end I keep coming back to prompting in an interactive coding harness.</p>
 <p>That's not to say factories can't be useful. It's how some <a href="https://claude.com/resources/articles/running-an-ai-native-engineering-org">large software projects</a> are built now. It just doesn't work well with greenfields development in my experience. And the token usage can be truly monstrous.</p>
 <h2>What's next</h2>
@@ -169,7 +169,7 @@ flowchart TD
 <hr>
 <ol>
 <li id="fn:1">
-<p>Some people refer to this kind of situation where smarter models seemingly obviate old guardrails as the <a href="https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf?stream=top#page=1">bitter lesson</a> but that misses the mark slightly. The bitter lesson is that if you have infinite compute to burn you can ultimately beat any domain specific learning algorithm with a general one. It's a lesson for model builders, not for users of AI inference services.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p>Some people refer to this kind of situation where smarter models seemingly obviate old guardrails as the <a href="https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf?stream=top#page=1">bitter lesson</a> but that misses the mark slightly. The bitter lesson is that general learning algorithms tend to scale better than rule-based domain-specific ones. It's a lesson about building models, not necessarily how to use them.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
@@ -254,7 +254,7 @@ flowchart TD
          <div class="col-xs-10">&copy; 2026 Johan Carlin
             &middot; Powered by <a href="https://github.com/getpelican/pelican-themes/tree/master/pelican-bootstrap3" target="_blank">pelican-bootstrap3</a>,
             <a href="http://docs.getpelican.com/" target="_blank">Pelican</a>,
-            <a href="http://getbootstrap.com" target="_blank">Bootstrap</a>              <p><small>version <a href="https://github.com/jooh/jooh.github.io/commit/bd03875">bd03875</a></small></p>
+            <a href="http://getbootstrap.com" target="_blank">Bootstrap</a>              <p><small>version <a href="https://github.com/jooh/jooh.github.io/commit/d8264d9">d8264d9</a></small></p>
          </div>
          <div class="col-xs-2"><p class="pull-right"><i class="fa fa-arrow-up"></i> <a href="#">Back to top</a></p></div>
       </div>
