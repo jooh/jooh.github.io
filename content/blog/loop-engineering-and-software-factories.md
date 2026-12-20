@@ -20,7 +20,7 @@ The next thing you might hit on is doing a **review** pass after development is 
 
 Then you ask the model to fix the issues, clear the context and go again. And you marvel at how many P0 and P1's it keeps finding. You end up in a review-fix loop that can churn for a while. It helps to instruct the model to only report P1 and above, and to only report issues in the current diff.
 
-But all this reduces your contribution to a meat proxy. You clear the context, type a review prompt, wait for the result. Tell the model to fix the issues. And you keep going again. Sure you're going a factor or two faster than without AI but surely this can be improved?
+But all this reduces your contribution to a **meat proxy**. You clear the context, type a review prompt, wait for the result. Tell the model to fix the issues. And you go again. You're building a factor or two faster than without AI but surely this can be improved?
 
 ## Level 2: Structured prompting and subagents
 
@@ -63,7 +63,7 @@ If we want to be able to trust these larger development pipelines we need to get
 
 ## Level 4: The software factory?
 
-To overcome the limitations of prompting we might be tempted to **turn the loop inside out**. Instead of a harness orchestrating we are going to develop an orchestrator of harness invocations. We're probably going to have a backlog where the user writes tickets at a high level. Agents will pick up the tickets, refine them, create tasks, plan, execute, review, merge, and deliver entire features on a silver platter to production. You can call this a software factory or loop engineering.
+To overcome the limitations of prompting we might be tempted to **turn the loop inside out**. Instead of a primary harness orchestrating subagents we are going to develop an orchestrator of harness invocations. We're probably going to have a backlog where the user writes tickets at a high level. Agents will pick up the tickets, refine them, create tasks, plan, execute, review, merge, and deliver entire features on a silver platter to production. You can call this a software factory or loop engineering.
 
 Honestly, my personal GitHub is a ghost town of failed attempts to build **[gas towns](https://yegge.ai/essays/the-shape-of-things-to-come/?hl=en-GB)** of this nature. There was the one built in straight Python on pydantic.AI. There was the one using only shell scripts and GNU Make for orchestration. There were attempts to wrangle durable execution engines like Temporal and DBOS. They're all technically viable solutions to different extents, but they share a common problem. They did not succeed in replacing the _awesome_ chat UX that ChatGPT first pioneered with something that makes it possible to build faster without completely losing control. In the end I keep coming back to prompting in an interactive coding harness.
 
@@ -73,4 +73,4 @@ That's not to say factories can't be useful. It's how some [large software proje
 
 I'm not sure yet where this is going. I don't think anyone really does! Building software is an intrinsically iterative and interactive process. There seems to be no getting away from chat UIs for driving the primary agentic loop when you're building something new, but maybe you can combine this with basic quality gates by delegating reviewing and merging PRs to external agents over MCP. Or that's the holidays project anyway...
 
-[^1]: Some people refer to this kind of situation where smarter models seemingly obviate old guardrails as the [bitter lesson](https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf?stream=top#page=1) but that misses the mark slightly. The bitter lesson is that if you have infinite compute to burn you can ultimately beat any domain specific learning algorithm with a general one. It's a lesson for model builders, not for users of AI inference services.
+[^1]: Some people refer to this kind of situation where smarter models seemingly obviate old guardrails as the [bitter lesson](https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf?stream=top#page=1) but that misses the mark slightly. The bitter lesson is that general learning algorithms tend to scale better than rule-based domain-specific ones. It's a lesson about building models, not necessarily how to use them.
