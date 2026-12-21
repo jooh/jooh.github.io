@@ -85,25 +85,29 @@
         }
 
         let lastRenderedDark = null;
-        async function renderDiagrams() {
-            const dark = isDarkTheme();
-            if (dark === lastRenderedDark) {
-                return;
-            }
-            lastRenderedDark = dark;
-            for (const node of nodes) {
-                node.removeAttribute('data-processed');
-                node.textContent = node.dataset.mermaidSource;
-            }
-            mermaid.initialize({
-                startOnLoad: false,
-                securityLevel: 'strict',
-                theme: 'base',
-                look: 'classic',
-                htmlLabels: false,
-                themeVariables: getMermaidThemeVariables(dark),
+        let renderQueue = Promise.resolve();
+        function renderDiagrams() {
+            renderQueue = renderQueue.then(async () => {
+                const dark = isDarkTheme();
+                if (dark === lastRenderedDark) {
+                    return;
+                }
+                lastRenderedDark = dark;
+                for (const node of nodes) {
+                    node.removeAttribute('data-processed');
+                    node.textContent = node.dataset.mermaidSource;
+                }
+                mermaid.initialize({
+                    startOnLoad: false,
+                    securityLevel: 'strict',
+                    theme: 'base',
+                    look: 'classic',
+                    htmlLabels: false,
+                    themeVariables: getMermaidThemeVariables(dark),
+                });
+                await mermaid.run({ querySelector: '.mermaid', postRenderCallback: roundDecisionDiamonds });
             });
-            await mermaid.run({ querySelector: '.mermaid', postRenderCallback: roundDecisionDiamonds });
+            return renderQueue;
         }
 
         await renderDiagrams();

@@ -84,3 +84,22 @@ def test_mermaid_supports_dynamic_theme_switching(themed_site_output: Path) -> N
     text = page.read_text(encoding="utf-8")
     assert "site-theme-change" in text
     assert "#141617" in text
+
+
+def test_heatmap_notebooks_emit_dark_figure_variants(themed_site_output: Path) -> None:
+    output_dir = themed_site_output
+    gabor_page = output_dir / "gabor-filter-models-for-visual-neuroscience.html"
+    assert gabor_page.is_file()
+    soup = BeautifulSoup(gabor_page.read_text(encoding="utf-8"), "html.parser")
+    dark_imgs = soup.select("img.theme-img-dark")
+    light_imgs = soup.select("img.theme-img-light")
+    assert len(dark_imgs) == 10
+    assert len(light_imgs) == 10
+    for idx in range(10):
+        assert (
+            output_dir
+            / "images"
+            / "nb-dark"
+            / f"gabor-filter-models-for-visual-neuroscience-{idx}.png"
+        ).is_file()
+

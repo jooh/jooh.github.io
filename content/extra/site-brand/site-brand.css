@@ -30,6 +30,7 @@
     color-scheme: light;
     --site-font: "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
     --site-mono-font: Menlo, Monaco, Consolas, "Courier New", monospace;
+    --site-line-height: 1.55;
     --site-bg: #ffffff;
     --site-surface: #f8f8f8;
     --site-surface-alt: #fafafa;
@@ -56,9 +57,9 @@
         --site-bg: #141617;
         --site-surface: #1c1f21;
         --site-surface-alt: #181b1d;
-        --site-text: #c5cdd4;
-        --site-muted: #8b949e;
-        --site-heading: #e6edf3;
+        --site-text: #98a3ad;
+        --site-muted: #76808a;
+        --site-heading: #c5cdd4;
         --site-link: #4ea8de;
         --site-link-hover: #79c0eb;
         --site-border: #2c3034;
@@ -77,9 +78,9 @@
     --site-bg: #141617;
     --site-surface: #1c1f21;
     --site-surface-alt: #181b1d;
-    --site-text: #c5cdd4;
-    --site-muted: #8b949e;
-    --site-heading: #e6edf3;
+    --site-text: #98a3ad;
+    --site-muted: #76808a;
+    --site-heading: #c5cdd4;
     --site-link: #4ea8de;
     --site-link-hover: #79c0eb;
     --site-border: #2c3034;

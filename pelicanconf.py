@@ -24,8 +24,8 @@ SHOW_DATE_MODIFIED = True
 # SITELOGO = 'TODO.png'
 # or BANNER
 BOOTSTRAP_THEME = "lumen"
-PLUGIN_PATHS = ["./pelican-plugins"]
-PLUGINS = ["pelican_gist", nb_markup]
+PLUGIN_PATHS = ["./pelican-plugins", str(Path(__file__).resolve().parent / "plugins")]
+PLUGINS = ["pelican_gist", nb_markup, "dark_figures"]
 MARKUP = ("md", "ipynb")
 MARKDOWN = {
     "extension_configs": {

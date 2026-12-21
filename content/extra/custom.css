@@ -3,6 +3,7 @@
 body {
     font-family: var(--site-font);
     font-size: 16px;
+    line-height: var(--site-line-height);
     color: var(--site-text);
     background: var(--site-bg);
 }
@@ -28,6 +29,7 @@ code {
     background-color: var(--site-inline-code-bg);
     border-radius: 3px;
     padding: 2px 5px;
+    font-size: 0.875em;
 }
 pre {
     color: var(--site-code-text);
@@ -299,9 +301,7 @@ a:visited {
     :root:not([data-theme="light"]) .theme-img-light { display: none; }
     :root:not([data-theme="light"]) .theme-img-dark { display: inline-block; }
 
-    /* Default safe treatment for notebook output images (colormaps, fMRI, Gabor): soft light card */
-    :root:not([data-theme="light"]) .jp-OutputArea-output img:not(.theme-img-dark):not(.theme-img-light),
-    :root:not([data-theme="light"]) .jp-RenderedImage img:not(.theme-img-dark):not(.theme-img-light),
+    /* Explicit opt-in soft card if needed for future figures */
     :root:not([data-theme="light"]) .figure-card {
         background: #e6eaee;
         padding: 12px;
@@ -326,8 +326,6 @@ a:visited {
 :root[data-theme="dark"] .theme-img-light { display: none; }
 :root[data-theme="dark"] .theme-img-dark { display: inline-block; }
 
-:root[data-theme="dark"] .jp-OutputArea-output img:not(.theme-img-dark):not(.theme-img-light),
-:root[data-theme="dark"] .jp-RenderedImage img:not(.theme-img-dark):not(.theme-img-light),
 :root[data-theme="dark"] .figure-card {
     background: #e6eaee;
     padding: 12px;
