@@ -39,27 +39,80 @@
         }
     }
 
+    function isDarkTheme() {
+        const explicit = document.documentElement.getAttribute('data-theme');
+        if (explicit === 'dark') return true;
+        if (explicit === 'light') return false;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function getMermaidThemeVariables(dark) {
+        if (dark) {
+            return {
+                fontFamily: '"Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif',
+                background: '#141617',
+                primaryColor: '#1f2428',
+                primaryTextColor: '#d8dee4',
+                primaryBorderColor: '#58626b',
+                secondaryColor: '#24292e',
+                tertiaryColor: '#1c1f21',
+                lineColor: '#98a3ad',
+                arrowheadColor: '#98a3ad',
+                edgeLabelBackground: '#141617',
+                textColor: '#d8dee4',
+            };
+        }
+        return {
+            fontFamily: '"Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif',
+            background: '#ffffff',
+            primaryColor: '#f8f8f8',
+            primaryTextColor: '#555555',
+            primaryBorderColor: '#aaaaaa',
+            secondaryColor: '#eeeeee',
+            tertiaryColor: '#fafafa',
+            lineColor: '#555555',
+            arrowheadColor: '#555555',
+            edgeLabelBackground: '#ffffff',
+            textColor: '#555555',
+        };
+    }
+
     if (document.querySelector('.mermaid')) {
         const { default: mermaid } = await import({{ (SITEURL ~ '/extra/vendor/mermaid/12.3.0/mermaid.esm.min.mjs') | tojson }});
-        mermaid.initialize({
-            startOnLoad: false,
-            securityLevel: 'strict',
-            theme: 'base',
-            look: 'classic',
-            htmlLabels: false,
-            themeVariables: {
-                fontFamily: '"Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif',
-                background: '#ffffff',
-                primaryColor: '#f8f8f8',
-                primaryTextColor: '#555555',
-                primaryBorderColor: '#aaaaaa',
-                secondaryColor: '#eeeeee',
-                tertiaryColor: '#fafafa',
-                lineColor: '#555555',
-                arrowheadColor: '#555555',
-                edgeLabelBackground: '#ffffff',
-            },
+        const nodes = Array.from(document.querySelectorAll('.mermaid'));
+        for (const node of nodes) {
+            node.dataset.mermaidSource = node.textContent;
+        }
+
+        let lastRenderedDark = null;
+        let renderQueue = Promise.resolve();
+        function renderDiagrams() {
+            renderQueue = renderQueue.then(async () => {
+                const dark = isDarkTheme();
+                if (dark === lastRenderedDark) {
+                    return;
+                }
+                lastRenderedDark = dark;
+                for (const node of nodes) {
+                    node.removeAttribute('data-processed');
+                    node.textContent = node.dataset.mermaidSource;
+                }
+                mermaid.initialize({
+                    startOnLoad: false,
+                    securityLevel: 'strict',
+                    theme: 'base',
+                    look: 'classic',
+                    htmlLabels: false,
+                    themeVariables: getMermaidThemeVariables(dark),
+                });
+                await mermaid.run({ querySelector: '.mermaid', postRenderCallback: roundDecisionDiamonds });
+            });
+            return renderQueue;
+        }
+
+        await renderDiagrams();
+        window.addEventListener('site-theme-change', () => {
+            renderDiagrams();
         });
-        await mermaid.run({ querySelector: '.mermaid', postRenderCallback: roundDecisionDiamonds });
     }
 </script>

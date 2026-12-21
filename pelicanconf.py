@@ -24,8 +24,8 @@ SHOW_DATE_MODIFIED = True
 # SITELOGO = 'TODO.png'
 # or BANNER
 BOOTSTRAP_THEME = "lumen"
-PLUGIN_PATHS = ["./pelican-plugins"]
-PLUGINS = ["pelican_gist", nb_markup]
+PLUGIN_PATHS = ["./pelican-plugins", str(Path(__file__).resolve().parent / "plugins")]
+PLUGINS = ["pelican_gist", nb_markup, "dark_figures"]
 MARKUP = ("md", "ipynb")
 MARKDOWN = {
     "extension_configs": {
@@ -40,7 +40,7 @@ MARKDOWN = {
     },
     "output_format": "html5",
 }
-PYGMENTS_STYLE = "solarized-light"
+PYGMENTS_STYLE = "solarizedlight"
 ABOUT_ME = "I am a software developer based in Stockholm, Sweden. I was once a neuroscientist."
 AVATAR = "images/brain.png"
 DISPLAY_TAGS_ON_SIDEBAR = False
@@ -111,6 +111,7 @@ IPYNB_EXPORT_TEMPLATE = str(
 )
 
 CUSTOM_CSS = f"custom.css?v={GIT_COMMIT_HASH}"
+PYGMENTS_THEME_CSS = f"pygments-theme.css?v={GIT_COMMIT_HASH}"
 
 ARTICLE_EXCLUDES = ["extra"]
 PAGE_EXCLUDES = ["extra"]
@@ -122,6 +123,7 @@ STATIC_PATHS = [
     "extra/robots.txt",
     "images",
     "extra/custom.css",
+    "extra/pygments-theme.css",
     "extra/admin/index.html",
     "extra/admin/config.yml",
     "extra/vendor/mermaid",
@@ -131,6 +133,7 @@ EXTRA_PATH_METADATA = {
     "extra/favicon.ico": {"path": "favicon.ico"},
     "extra/robots.txt": {"path": "robots.txt"},
     "extra/custom.css": {"path": "custom.css"},
+    "extra/pygments-theme.css": {"path": "pygments-theme.css"},
     "extra/admin/index.html": {"path": "admin/index.html"},
     "extra/admin/config.yml": {"path": "admin/config.yml"},
 }

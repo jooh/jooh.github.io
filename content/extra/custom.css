@@ -3,40 +3,225 @@
 body {
     font-family: var(--site-font);
     font-size: 16px;
+    line-height: var(--site-line-height);
     color: var(--site-text);
     background: var(--site-bg);
 }
-body.jp-Notebook { padding: 70px 0 0; }
-h1, h2, h3, h4, h5, h6 { color: var(--site-heading); }
+body.jp-Notebook {
+    padding: 70px 0 0;
+    background: var(--site-bg);
+    color: var(--site-text);
+}
+h1, h2, h3, h4, h5, h6 {
+    color: var(--site-heading);
+    font-family: var(--site-font);
+}
 a, a:hover, a:focus { color: var(--site-link); }
+a:hover, a:focus { color: var(--site-link-hover); }
 :is(h1, h2, h3, h4, h5, h6) a,
 :is(h1, h2, h3, h4, h5, h6) a:hover,
 :is(h1, h2, h3, h4, h5, h6) a:focus,
 :is(h1, h2, h3, h4, h5, h6) a:visited { color: var(--site-heading); }
+
 pre, code { font-family: var(--site-mono-font); }
+code {
+    color: var(--site-inline-code-text);
+    background-color: var(--site-inline-code-bg);
+    border-radius: 3px;
+    padding: 2px 5px;
+    font-size: 0.875em;
+}
 pre {
     color: var(--site-code-text);
     background: var(--site-code-bg);
-    border-color: var(--site-code-border);
+    border: 1px solid var(--site-code-border);
     border-radius: var(--site-code-radius);
     font-size: 14px;
 }
+pre code {
+    color: inherit;
+    background: transparent;
+    padding: 0;
+}
+
+/* Header & Navbar aligned with .site-header */
 .navbar-default {
     background: var(--site-nav-bg);
-    border-color: var(--site-border);
+    border: 0;
+    border-bottom: 4px solid var(--site-border);
+    min-height: var(--site-header-height);
+    box-shadow: none;
 }
-.navbar-default .navbar-brand { color: var(--site-heading); }
+.navbar-default .navbar-brand,
+.navbar-default .navbar-brand:hover,
+.navbar-default .navbar-brand:focus {
+    color: var(--site-heading);
+    font-size: 18px;
+    font-weight: 400;
+}
 .navbar-default .navbar-nav > li > a,
 .navbar-default .navbar-nav > li > a:hover,
-.navbar-default .navbar-nav > li > a:focus { color: var(--site-nav-text); }
+.navbar-default .navbar-nav > li > a:focus {
+    color: var(--site-nav-text);
+    font-size: 16px;
+}
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > li > a:focus {
+    color: var(--site-heading);
+}
 .navbar-default .navbar-nav > li > a[href="/"] { font-weight: 700; }
+.navbar-theme-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0 10px 12px;
+}
+
+/* Bootstrap 3 surface, button, border, and panel overrides */
+hr,
+.page-header {
+    border-color: var(--site-border);
+}
+blockquote {
+    border-left-color: var(--site-border-strong);
+    color: var(--site-muted);
+}
+.panel,
+.panel-default {
+    background-color: var(--site-surface);
+    border-color: var(--site-border);
+    color: var(--site-text);
+    box-shadow: none;
+}
+.well,
+.well-sm {
+    background-color: var(--site-surface);
+    border-color: var(--site-border);
+    color: var(--site-text);
+    box-shadow: none;
+}
+.list-group-item {
+    background-color: transparent;
+    border-color: var(--site-border);
+    color: var(--site-text);
+}
+#sidebar .list-group-item h4,
+#sidebar strong {
+    color: var(--site-heading);
+}
+.img-thumbnail {
+    background-color: var(--site-surface);
+    border-color: var(--site-border);
+}
+.btn-default {
+    color: var(--site-heading);
+    background-color: var(--site-surface);
+    border-color: var(--site-border-strong);
+    box-shadow: none;
+}
+.btn-default:hover,
+.btn-default:focus,
+.btn-default:active {
+    color: var(--site-heading);
+    background-color: var(--site-border);
+    border-color: var(--site-border-strong);
+}
+.label-default {
+    background-color: var(--site-border);
+    color: var(--site-heading);
+}
+.label-default a {
+    color: var(--site-heading);
+}
+.categories-timestamp,
+.published,
+footer,
+footer small {
+    color: var(--site-muted);
+}
+
+/* Tables & Pandas DataFrames */
+table {
+    color: var(--site-text);
+    border-color: var(--site-border);
+}
+thead th {
+    display: table-cell !important;
+    padding-right: 15px !important;
+    padding-bottom: 3px !important;
+    color: var(--site-heading);
+    border-color: var(--site-border);
+}
+table td {
+    padding-right: 15px !important;
+    padding-bottom: 3px !important;
+    border-color: var(--site-border);
+}
+.dataframe,
+.jp-RenderedHTMLCommon table {
+    border-collapse: collapse;
+    border-color: var(--site-border);
+    color: var(--site-text);
+}
+.dataframe thead th,
+.jp-RenderedHTMLCommon thead th {
+    background: var(--site-surface);
+    border-bottom: 1px solid var(--site-border-strong);
+}
+.dataframe tbody tr:nth-child(odd),
+.jp-RenderedHTMLCommon tbody tr:nth-child(odd) {
+    background: var(--site-surface-alt);
+}
+.dataframe tbody tr:hover,
+.jp-RenderedHTMLCommon tbody tr:hover {
+    background: var(--site-surface);
+}
+
+/* Jupyter Notebook overrides */
+.jp-Notebook,
+.jp-Cell,
+.jp-MarkdownOutput,
+.jp-RenderedHTMLCommon,
+.jp-RenderedText,
+.jp-RenderedText pre,
+.jp-OutputArea-output pre {
+    color: var(--site-text) !important;
+    background: transparent !important;
+}
+.jp-InputArea-editor {
+    background: var(--site-code-bg) !important;
+    border: 1px solid var(--site-code-border) !important;
+    border-radius: var(--site-code-radius);
+}
+.jp-RenderedHTMLCommon h1,
+.jp-RenderedHTMLCommon h2,
+.jp-RenderedHTMLCommon h3,
+.jp-RenderedHTMLCommon h4 {
+    color: var(--site-heading) !important;
+}
+.jp-RenderedHTMLCommon a {
+    color: var(--site-link) !important;
+}
+.jp-RenderedHTMLCommon code {
+    color: var(--site-inline-code-text) !important;
+    background-color: var(--site-inline-code-bg) !important;
+}
+:root .MathJax,
+:root .MathJax_Display,
+:root .MathJax span,
+:root .MathJax .mi,
+:root .MathJax .mo,
+:root .MathJax .mn,
+:root .mjx-chtml,
+:root mjx-container {
+    color: var(--site-text) !important;
+}
 
 @media (max-width: 767px) {
     .navbar > .container {
         display: flex;
         align-items: center;
-        gap: 30px;
-        min-height: 50px;
+        gap: 16px;
+        min-height: var(--site-header-height);
     }
     .navbar > .container::before,
     .navbar > .container::after,
@@ -57,6 +242,8 @@ pre {
     }
     .navbar > .container > .navbar-collapse {
         display: flex !important;
+        align-items: center;
+        flex: 1 1 auto;
         height: auto !important;
         margin: 0;
         padding: 0;
@@ -66,25 +253,21 @@ pre {
     }
     .navbar-nav {
         display: flex;
-        gap: 16px;
+        align-items: center;
+        gap: 14px;
         margin: 0;
+    }
+    .navbar-nav.navbar-right {
+        margin-left: auto;
     }
     .navbar-default .navbar-nav > li > a {
         padding: 12px 0;
         font-size: 14px;
         white-space: nowrap;
     }
-}
-
-/* ugly fix for table header issues. */
-thead th {
-    display: table-cell !important;
-    padding-right: 15px !important;
-    padding-bottom: 3px !important;
-}
-table td {
-    padding-right: 15px !important;
-    padding-bottom: 3px !important;
+    .navbar-theme-item {
+        padding: 0;
+    }
 }
 
 /* clean up unnecessary whitespace between cells. */
@@ -107,6 +290,59 @@ a:link {
 
 a:visited {
     text-decoration: none !important;
+}
+
+/* Dual light/dark figure swapping */
+.theme-img-dark {
+    display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-img-light { display: none; }
+    :root:not([data-theme="light"]) .theme-img-dark { display: inline-block; }
+
+    /* Explicit opt-in soft card if needed for future figures */
+    :root:not([data-theme="light"]) .figure-card {
+        background: #e6eaee;
+        padding: 12px;
+        border-radius: 6px;
+        filter: brightness(0.92);
+    }
+
+    /* Hue-preserving inversion for standard matplotlib/Altair charts & SVGs */
+    :root:not([data-theme="light"]) body[data-article-slug="understanding-noise-ceiling-metrics-rsa-compared-to-spearman-brown"] .jp-OutputArea-output img,
+    :root:not([data-theme="light"]) body[data-article-slug="power-prevalence-and-the-positive-predictive-value"] .jp-OutputArea-output img,
+    :root:not([data-theme="light"]) body[data-article-slug="the-curse-of-low-statistical-power"] .jp-OutputArea-output img:not(.theme-img-dark):not(.theme-img-light),
+    :root:not([data-theme="light"]) body[data-article-slug="the-curse-of-low-statistical-power"] .jp-OutputArea-output svg,
+    :root:not([data-theme="light"]) body[data-article-slug="regression-to-the-mean-strikes-again"] .jp-OutputArea-output img,
+    :root:not([data-theme="light"]) .figure-invert {
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        filter: invert(0.92) hue-rotate(180deg);
+    }
+}
+
+:root[data-theme="dark"] .theme-img-light { display: none; }
+:root[data-theme="dark"] .theme-img-dark { display: inline-block; }
+
+:root[data-theme="dark"] .figure-card {
+    background: #e6eaee;
+    padding: 12px;
+    border-radius: 6px;
+    filter: brightness(0.92);
+}
+
+:root[data-theme="dark"] body[data-article-slug="understanding-noise-ceiling-metrics-rsa-compared-to-spearman-brown"] .jp-OutputArea-output img,
+:root[data-theme="dark"] body[data-article-slug="power-prevalence-and-the-positive-predictive-value"] .jp-OutputArea-output img,
+:root[data-theme="dark"] body[data-article-slug="the-curse-of-low-statistical-power"] .jp-OutputArea-output img:not(.theme-img-dark):not(.theme-img-light),
+:root[data-theme="dark"] body[data-article-slug="the-curse-of-low-statistical-power"] .jp-OutputArea-output svg,
+:root[data-theme="dark"] body[data-article-slug="regression-to-the-mean-strikes-again"] .jp-OutputArea-output img,
+:root[data-theme="dark"] .figure-invert {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    filter: invert(0.92) hue-rotate(180deg);
 }
 
 .mermaid {

@@ -51,7 +51,8 @@ correct and error trials, while the total count over many discriminants
 does, even though a good number of these splits would have very
 little behavioural relevance. This is puzzling.
 
-![Figure 5, Rigotti et al. (2013)]({filename}/images/rigotti2013.png)
+<img class="theme-img-light" src="{static}/images/rigotti2013.png" alt="Figure 5, Rigotti et al. (2013)" />
+<img class="theme-img-dark" src="{static}/images/rigotti2013-dark.png" alt="Figure 5, Rigotti et al. (2013)" />
 
 A final few notes on this:
 
