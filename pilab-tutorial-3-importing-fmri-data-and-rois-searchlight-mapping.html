@@ -6,6 +6,16 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('site-theme');
+                if (t === 'light' || t === 'dark') {
+                    document.documentElement.setAttribute('data-theme', t);
+                }
+            } catch (e) {}
+        })();
+    </script>
 
 
 
@@ -34,9 +44,9 @@
         <link rel="stylesheet" href="https://www.johancarlin.com/theme/css/bootstrap.lumen.min.css" type="text/css"/>
     <link href="https://www.johancarlin.com/theme/css/font-awesome.min.css" rel="stylesheet">
 
-    <link href="https://www.johancarlin.com/theme/css/pygments/solarized-light.css" rel="stylesheet">
+        <link href="https://www.johancarlin.com/pygments-theme.css?v=710d0bd" rel="stylesheet">
     <link rel="stylesheet" href="https://www.johancarlin.com/theme/css/style.css" type="text/css"/>
-        <link href="https://www.johancarlin.com/custom.css?v=5988677" rel="stylesheet">
+        <link href="https://www.johancarlin.com/custom.css?v=710d0bd" rel="stylesheet">
 
         <link href="https://www.johancarlin.com/feeds/all.atom.xml" type="application/atom+xml" rel="alternate"
               title="Johan Carlin ATOM Feed"/>
@@ -44,17 +54,11 @@
         <link href="https://www.johancarlin.com/feeds/blog.atom.xml" type="application/atom+xml" rel="alternate"
               title="Johan Carlin blog ATOM Feed"/>
 </head>
-<body>
+<body data-article-slug="pilab-tutorial-3-importing-fmri-data-and-rois-searchlight-mapping">
 
 <div class="navbar navbar-default navbar-fixed-top" role="navigation">
     <div class="container">
         <div class="navbar-header">
-            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-            </button>
             <a href="https://www.johancarlin.com/" class="navbar-brand">
 Johan Carlin            </a>
         </div>
@@ -64,6 +68,11 @@ Johan Carlin            </a>
                     <li><a href="/devcontainer-rs/">devcontainer-rs</a></li>
             </ul>
             <ul class="nav navbar-nav navbar-right">
+              <li class="navbar-theme-item">
+                <button type="button" class="site-theme-toggle" data-theme-toggle aria-label="Theme: Auto">
+                    <span class="site-theme-label">Auto</span>
+                </button>
+              </li>
             </ul>
         </div>
         <!-- /.navbar-collapse -->
@@ -8146,7 +8155,7 @@ between 2D samples by voxels representation stored in the data field and volumet
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
-<img alt="No description has been provided for this image" class="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAGlCAIAAABr0FtVAAAACXBIWXMAABcSAAAXEgFnn9JSAAAA
+<img alt="No description has been provided for this image" class="theme-img-light" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAGlCAIAAABr0FtVAAAACXBIWXMAABcSAAAXEgFnn9JSAAAA
 B3RJTUUH4AgDDw8kSJLqLgAAACR0RVh0U29mdHdhcmUATUFUTEFCLCBUaGUgTWF0aFdvcmtzLCBJ
 bmMuPFjdGAAAACJ0RVh0Q3JlYXRpb24gVGltZQAwMy1BdWctMjAxNiAxNjoxNTozNkLIMCcAACAA
 SURBVHic7J3rddu49rcfvev/XXsqEE4FwlQgTAXmVGCmAjMVmKkgdAWhKwhdQaAKBqrgQBUMWIHe
@@ -9183,7 +9192,7 @@ hUKhUDgLiiAVCoVC4SwoglQoFAqFs6AIUqFQKBTOgiJIhUKhUDgLiiAVCoVC4SwoglQoFAqFs6AI
 UqFQKBTOgiJIhUKhUDgLiiAVCoVC4SwoglQoFAqFs6AIUqFQKBTOgiJIhUKhUDgLiiAVCoVC4Swo
 glQoFAqFs6AIUqFQKBTOgiJIhUKhUDgLiiAVCoVC4SwoglQoFAqFs6AIUqFQKBTOgiJIhUKhUDgL
 iiAVCoVC4Sz4H8iybbGMks5MAAAAAElFTkSuQmCC
-"/>
+"/><img alt="No description has been provided for this image" class="theme-img-dark" src="images/nb-dark/pilab-tutorial-3-importing-fmri-data-and-rois-searchlight-mapping-0.png">
 </div>
 </div>
 </div>
@@ -9380,7 +9389,7 @@ iiAVCoVC4Sz4H8iybbGMks5MAAAAAElFTkSuQmCC
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
-<img alt="No description has been provided for this image" class="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAGlCAIAAABr0FtVAAAACXBIWXMAABcSAAAXEgFnn9JSAAAA
+<img alt="No description has been provided for this image" class="theme-img-light" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAGlCAIAAABr0FtVAAAACXBIWXMAABcSAAAXEgFnn9JSAAAA
 B3RJTUUH4AgDDw8lP5XauAAAACR0RVh0U29mdHdhcmUATUFUTEFCLCBUaGUgTWF0aFdvcmtzLCBJ
 bmMuPFjdGAAAACJ0RVh0Q3JlYXRpb24gVGltZQAwMy1BdWctMjAxNiAxNjoxNTozNzXPALEAAAh6
 SURBVHic7d1RbqNIFEDRYpQNswLsFXh2zHxYijrO9HSmYzcXOEdRZOfriQ+uCqKqaV3XAQBb+2vr
@@ -9422,7 +9431,7 @@ FiQAEjyyAyBBkABIECQAEgQJgARBAiBBkABIECQAEgQJgARBAiBBkABIECQAEgQJgARBAiBBkABI
 ECQAEgQJgARBAiBBkABIECQAEgQJgARBAiBBkABIECQAEgQJgARBAiBBkABIECQAEgQJgARBAiBB
 kABIECQAEgQJgARBAiBBkABIECQAEgQJgARBAiBBkABIECQAEgQJgARBAiBBkABIECQAEgQJgARB
 AiDhH7Akxz3Uq8kNAAAAAElFTkSuQmCC
-"/>
+"/><img alt="No description has been provided for this image" class="theme-img-dark" src="images/nb-dark/pilab-tutorial-3-importing-fmri-data-and-rois-searchlight-mapping-1.png">
 </div>
 </div>
 </div>
@@ -9515,7 +9524,7 @@ AiDhH7Akxz3Uq8kNAAAAAElFTkSuQmCC
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
-<img alt="No description has been provided for this image" class="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAGlCAIAAABr0FtVAAAACXBIWXMAABcSAAAXEgFnn9JSAAAA
+<img alt="No description has been provided for this image" class="theme-img-light" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAGlCAIAAABr0FtVAAAACXBIWXMAABcSAAAXEgFnn9JSAAAA
 B3RJTUUH4AgDDxsJI+NhDgAAACR0RVh0U29mdHdhcmUATUFUTEFCLCBUaGUgTWF0aFdvcmtzLCBJ
 bmMuPFjdGAAAACJ0RVh0Q3JlYXRpb24gVGltZQAwMy1BdWctMjAxNiAxNjoyNzowORTzzC4AACAA
 SURBVHic7d3vlfK4tibwx7PmOyaC0URQ3Ay4EUBHMH0imFIEdSoCMxGcvhE0RHDJYCCC0Y0AiEDz
@@ -9792,7 +9801,7 @@ BSYkIiKKAhMSERFFgQmJiIiiwIRERERRYEIiIqIoMCEREVEUmJCIiCgKTEhERBQFJiQiIooCExIR
 EUWBCYmIiKLAhERERFFgQiIioigwIRERURSYkIiIKApMSEREFAUmJCIiigITEhERRYEJiYiIosCE
 REREUWBCIiKiKDAhERFRFJiQiIgoCkxIREQUBSYkIiKKAhMSERFFgQmJiIiiwIRERERRYEIiIqIo
 /H+WnDmgDTI2OgAAAABJRU5ErkJggg==
-"/>
+"/><img alt="No description has been provided for this image" class="theme-img-dark" src="images/nb-dark/pilab-tutorial-3-importing-fmri-data-and-rois-searchlight-mapping-2.png">
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -9844,7 +9853,7 @@ REREUWBCIiKiKDAhERFRFJiQiIgoCkxIREQUBSYkIiKKAhMSERFFgQmJiIiiwIRERERRYEIiIqIo
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
-<img alt="No description has been provided for this image" class="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAGlCAIAAABr0FtVAAAACXBIWXMAABcSAAAXEgFnn9JSAAAA
+<img alt="No description has been provided for this image" class="theme-img-light" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAGlCAIAAABr0FtVAAAACXBIWXMAABcSAAAXEgFnn9JSAAAA
 B3RJTUUH4AgDDxsj+Fio2AAAACR0RVh0U29mdHdhcmUATUFUTEFCLCBUaGUgTWF0aFdvcmtzLCBJ
 bmMuPFjdGAAAACJ0RVh0Q3JlYXRpb24gVGltZQAwMy1BdWctMjAxNiAxNjoyNzozNTZo08YAACAA
 SURBVHic7J3tddpK97cvPev/3XMq8JwKmLsCKxVYqcBKBZYrsFyBcQWRK4ioIKKCiArOUEGGCub5
@@ -10363,7 +10372,7 @@ giAIwkkggiQIgiCcBCJIgiAIwkkggiQIgiCcBCJIgiAIwkkggiQIgiCcBCJIgiAIwkkggiQIgiCc
 BCJIgiAIwkkggiQIgiCcBCJIgiAIwkkggiQIgiCcBCJIgiAIwkkggiQIgiCcBCJIgiAIwkkggiQI
 giCcBCJIgiAIwkkggiQIgiCcBCJIgiAIwkkggiQIgiCcBCJIgiAIwkkggiQIgiCcBCJIgiAIwkkg
 giQIgiCcBCJIgiAIwkkggiQIgiCcBCJIgiAIwknwfzFOw9N9IoYiAAAAAElFTkSuQmCC
-"/>
+"/><img alt="No description has been provided for this image" class="theme-img-dark" src="images/nb-dark/pilab-tutorial-3-importing-fmri-data-and-rois-searchlight-mapping-3.png">
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -10504,7 +10513,7 @@ giQIgiCcBCJIgiAIwkkggiQIgiCcBCJIgiAIwknwfzFOw9N9IoYiAAAAAElFTkSuQmCC
          <div class="col-xs-10">&copy; 2026 Johan Carlin
             &middot; Powered by <a href="https://github.com/getpelican/pelican-themes/tree/master/pelican-bootstrap3" target="_blank">pelican-bootstrap3</a>,
             <a href="http://docs.getpelican.com/" target="_blank">Pelican</a>,
-            <a href="http://getbootstrap.com" target="_blank">Bootstrap</a>              <p><small>version <a href="https://github.com/jooh/jooh.github.io/commit/5988677">5988677</a></small></p>
+            <a href="http://getbootstrap.com" target="_blank">Bootstrap</a>              <p><small>version <a href="https://github.com/jooh/jooh.github.io/commit/710d0bd">710d0bd</a></small></p>
          </div>
          <div class="col-xs-2"><p class="pull-right"><i class="fa fa-arrow-up"></i> <a href="#">Back to top</a></p></div>
       </div>
@@ -10551,28 +10560,81 @@ giQIgiCcBCJIgiAIwkkggiQIgiCcBCJIgiAIwknwfzFOw9N9IoYiAAAAAElFTkSuQmCC
         }
     }
 
+    function isDarkTheme() {
+        const explicit = document.documentElement.getAttribute('data-theme');
+        if (explicit === 'dark') return true;
+        if (explicit === 'light') return false;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function getMermaidThemeVariables(dark) {
+        if (dark) {
+            return {
+                fontFamily: '"Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif',
+                background: '#141617',
+                primaryColor: '#1f2428',
+                primaryTextColor: '#d8dee4',
+                primaryBorderColor: '#58626b',
+                secondaryColor: '#24292e',
+                tertiaryColor: '#1c1f21',
+                lineColor: '#98a3ad',
+                arrowheadColor: '#98a3ad',
+                edgeLabelBackground: '#141617',
+                textColor: '#d8dee4',
+            };
+        }
+        return {
+            fontFamily: '"Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif',
+            background: '#ffffff',
+            primaryColor: '#f8f8f8',
+            primaryTextColor: '#555555',
+            primaryBorderColor: '#aaaaaa',
+            secondaryColor: '#eeeeee',
+            tertiaryColor: '#fafafa',
+            lineColor: '#555555',
+            arrowheadColor: '#555555',
+            edgeLabelBackground: '#ffffff',
+            textColor: '#555555',
+        };
+    }
+
     if (document.querySelector('.mermaid')) {
         const { default: mermaid } = await import("https://www.johancarlin.com/extra/vendor/mermaid/12.3.0/mermaid.esm.min.mjs");
-        mermaid.initialize({
-            startOnLoad: false,
-            securityLevel: 'strict',
-            theme: 'base',
-            look: 'classic',
-            htmlLabels: false,
-            themeVariables: {
-                fontFamily: '"Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif',
-                background: '#ffffff',
-                primaryColor: '#f8f8f8',
-                primaryTextColor: '#555555',
-                primaryBorderColor: '#aaaaaa',
-                secondaryColor: '#eeeeee',
-                tertiaryColor: '#fafafa',
-                lineColor: '#555555',
-                arrowheadColor: '#555555',
-                edgeLabelBackground: '#ffffff',
-            },
+        const nodes = Array.from(document.querySelectorAll('.mermaid'));
+        for (const node of nodes) {
+            node.dataset.mermaidSource = node.textContent;
+        }
+
+        let lastRenderedDark = null;
+        let renderQueue = Promise.resolve();
+        function renderDiagrams() {
+            renderQueue = renderQueue.then(async () => {
+                const dark = isDarkTheme();
+                if (dark === lastRenderedDark) {
+                    return;
+                }
+                lastRenderedDark = dark;
+                for (const node of nodes) {
+                    node.removeAttribute('data-processed');
+                    node.textContent = node.dataset.mermaidSource;
+                }
+                mermaid.initialize({
+                    startOnLoad: false,
+                    securityLevel: 'strict',
+                    theme: 'base',
+                    look: 'classic',
+                    htmlLabels: false,
+                    themeVariables: getMermaidThemeVariables(dark),
+                });
+                await mermaid.run({ querySelector: '.mermaid', postRenderCallback: roundDecisionDiamonds });
+            });
+            return renderQueue;
+        }
+
+        await renderDiagrams();
+        window.addEventListener('site-theme-change', () => {
+            renderDiagrams();
         });
-        await mermaid.run({ querySelector: '.mermaid', postRenderCallback: roundDecisionDiamonds });
     }
 </script>
 <script src="https://www.johancarlin.com/theme/js/jquery.min.js"></script>
@@ -10582,6 +10644,8 @@ giQIgiCcBCJIgiAIwkkggiQIgiCcBCJIgiAIwknwfzFOw9N9IoYiAAAAAElFTkSuQmCC
 
 <!-- Enable responsive features in IE8 with Respond.js (https://github.com/scottjehl/Respond) -->
 <script src="https://www.johancarlin.com/theme/js/respond.min.js"></script>
+
+<script src="https://www.johancarlin.com/extra/site-brand/theme.js?v=710d0bd" defer></script>
 
 
     <!-- Disqus -->

@@ -1,0 +1,137 @@
+/* Theme-aware Pygments syntax highlighting (Light + Tomorrow Night Dark) */
+:root {
+    --code-text: #333333;
+    --code-comment: #6a737d;
+    --code-keyword: #8959a8;
+    --code-operator: #3e999f;
+    --code-string: #718c00;
+    --code-number: #f5871f;
+    --code-name: #333333;
+    --code-function: #4271ae;
+    --code-class: #eab700;
+    --code-variable: #c82829;
+    --code-attribute: #4271ae;
+    --code-builtin: #3e999f;
+    --code-decorator: #8959a8;
+    --code-deleted: #c82829;
+    --code-inserted: #718c00;
+    --code-error-bg: #f8d7da;
+    --code-error-fg: #a61717;
+    --code-line-highlight: rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --code-text: #c5c8c6;
+        --code-comment: #969896;
+        --code-keyword: #b294bb;
+        --code-operator: #8abeb7;
+        --code-string: #b5bd68;
+        --code-number: #de935f;
+        --code-name: #c5c8c6;
+        --code-function: #81a2be;
+        --code-class: #f0c674;
+        --code-variable: #cc6666;
+        --code-attribute: #81a2be;
+        --code-builtin: #8abeb7;
+        --code-decorator: #b294bb;
+        --code-deleted: #cc6666;
+        --code-inserted: #b5bd68;
+        --code-error-bg: #4a1e24;
+        --code-error-fg: #f8a5a5;
+        --code-line-highlight: rgba(255, 255, 255, 0.06);
+    }
+}
+
+:root[data-theme="dark"] {
+    --code-text: #c5c8c6;
+    --code-comment: #969896;
+    --code-keyword: #b294bb;
+    --code-operator: #8abeb7;
+    --code-string: #b5bd68;
+    --code-number: #de935f;
+    --code-name: #c5c8c6;
+    --code-function: #81a2be;
+    --code-class: #f0c674;
+    --code-variable: #cc6666;
+    --code-attribute: #81a2be;
+    --code-builtin: #8abeb7;
+    --code-decorator: #b294bb;
+    --code-deleted: #cc6666;
+    --code-inserted: #b5bd68;
+    --code-error-bg: #4a1e24;
+    --code-error-fg: #f8a5a5;
+    --code-line-highlight: rgba(255, 255, 255, 0.06);
+}
+
+.highlight,
+.highlight pre {
+    background: var(--site-code-bg) !important;
+    color: var(--code-text) !important;
+}
+
+.highlight .hll { background-color: var(--code-line-highlight) !important; }
+.highlight .c,
+.highlight .ch,
+.highlight .cm,
+.highlight .cp,
+.highlight .cpf,
+.highlight .c1,
+.highlight .cs { color: var(--code-comment) !important; font-style: italic; }
+.highlight .err { color: var(--code-error-fg) !important; background-color: var(--code-error-bg) !important; }
+.highlight .k,
+.highlight .kc,
+.highlight .kd,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr,
+.highlight .kt { color: var(--code-keyword) !important; font-weight: 600; }
+.highlight .o,
+.highlight .ow { color: var(--code-operator) !important; }
+.highlight .p { color: var(--code-text) !important; }
+.highlight .gd { color: var(--code-deleted) !important; }
+.highlight .ge { font-style: italic; }
+.highlight .gh,
+.highlight .gp,
+.highlight .gs,
+.highlight .gu { font-weight: 700; color: var(--code-function) !important; }
+.highlight .gi { color: var(--code-inserted) !important; }
+.highlight .m,
+.highlight .mb,
+.highlight .mf,
+.highlight .mh,
+.highlight .mi,
+.highlight .mo,
+.highlight .il { color: var(--code-number) !important; }
+.highlight .s,
+.highlight .sa,
+.highlight .sb,
+.highlight .sc,
+.highlight .dl,
+.highlight .sd,
+.highlight .s2,
+.highlight .se,
+.highlight .sh,
+.highlight .si,
+.highlight .sx,
+.highlight .sr,
+.highlight .s1,
+.highlight .ss { color: var(--code-string) !important; }
+.highlight .n { color: var(--code-name) !important; }
+.highlight .na { color: var(--code-attribute) !important; }
+.highlight .nb,
+.highlight .bp { color: var(--code-builtin) !important; }
+.highlight .nc,
+.highlight .nn { color: var(--code-class) !important; }
+.highlight .no,
+.highlight .nv,
+.highlight .vc,
+.highlight .vg,
+.highlight .vi,
+.highlight .vm,
+.highlight .nt { color: var(--code-variable) !important; }
+.highlight .nd { color: var(--code-decorator) !important; }
+.highlight .nf,
+.highlight .fm { color: var(--code-function) !important; }
+.highlight .ne { color: var(--code-variable) !important; font-weight: 700; }
+.highlight .w { color: var(--code-comment) !important; }
