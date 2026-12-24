@@ -11,12 +11,10 @@
 - `make html` builds the site from `content/` into `output/` using `pelicanconf.py`.
 - `make publish` builds with `publishconf.py` for production output.
 - `make serve`, `make devserver`, and `make regenerate` run local rebuild/serve loops.
-- `make github` is the deployment path:
-  1. Runs `make publish` to generate `output/` using the production config.
-  2. Uses `ghp-import` to take the *current source branch state* and write the
-     generated `output/` tree into the `main` branch (configured as
-     `GITHUB_PAGES_BRANCH`).
-  3. Pushes `main` to origin, which is the branch served by GitHub Pages.
+- **Deployment**: Do **not** run `make github` locally. Pushing to the `source` branch
+  automatically triggers `.github/workflows/cd.yml`, which runs `make USE_UV=1 github`
+  (building with `publishconf.py` and pushing `output/` to `main` via `ghp-import` for
+  GitHub Pages).
 
 ## Environment notes
 - The repo expects Python tooling and Pelican. If using `uv`, set `USE_UV=1` when

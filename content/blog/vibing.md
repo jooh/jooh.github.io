@@ -25,7 +25,7 @@ The first major insight is that Codex Web is meaningfully more constrained than 
 
 ### Closing the agentic feedback loop
 
-I haven't seen Codex Web successfully deliver large, sweeping changes in a single task. At no point did it [port a library to a new language](https://lucumr.pocoo.org/2026/1/14/minijinja-go-port/) or anything in that vein. Instead, each task tends to result in a pull request that is borderline too small. If you look at the commit history, which you can find via the GitHub link on [johancarlin.com](https://johancarlin.com), you will see a long series of small pull requests that collectively make up the refresh. I think we are somewhere around 20 pull requests at this point, rather than a single big one.
+I haven't seen Codex Web successfully deliver large, sweeping changes in a single task. At no point did it [port a library to a new language](https://lucumr.pocoo.org/2026/1/14/minijinja-go-port/) or anything in that vein. Instead, each task tends to result in a pull request that is borderline too small. If you look at the commit history, which you can find via the GitHub link on [johancarlin.com](https://www.johancarlin.com), you will see a long series of small pull requests that collectively make up the refresh. I think we are somewhere around 20 pull requests at this point, rather than a single big one.
 
 A big part of why Codex Web tops out at small changes is the lack of a closed feedback loop. Codex can run tests inside its sandboxed environment, but what it does not do is continuously observe the external system it is modifying. I couldn't get it to push to GitHub, so I couldn't get it into a loop where it inspects the rendered output, and then refines its solution based on what it sees.
 

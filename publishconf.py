@@ -20,7 +20,30 @@ CATEGORY_FEED_ATOM = "feeds/{slug}.atom.xml"
 
 DELETE_OUTPUT_DIRECTORY = False
 
+PLUGINS = [*PLUGINS, "sitemap"]
+SITEMAP = {
+    "format": "xml",
+    "priorities": {
+        "articles": 0.8,
+        "indexes": 0.5,
+        "pages": 0.6,
+    },
+    "changefreqs": {
+        "articles": "monthly",
+        "indexes": "weekly",
+        "pages": "monthly",
+    },
+    "exclude": [
+        r"^tag/",
+        r"^tags\.html$",
+        r"^category/",
+        r"^categories\.html$",
+        r"^author/",
+        r"^authors\.html$",
+        r"^archives\.html$",
+    ],
+}
+
 # Following items are often useful when publishing
 DISQUS_SITENAME = "johancarlin"
-GOOGLE_ANALYTICS = "UA-33066815-1"
 TWITTER_USERNAME = "johancarlin"
