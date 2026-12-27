@@ -5,28 +5,28 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://www.johancarlin.com/</loc>
-<lastmod>2026-12-24T11:55:17-00:00</lastmod>
+<lastmod>2026-12-27T07:09:37-00:00</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.johancarlin.com/from-prompts-to-loop-engineering-and-back.html</loc>
-<lastmod>2026-12-24T11:55:10+00:00</lastmod>
+<lastmod>2026-12-27T07:09:28+00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.8</priority>
 </url>
 
 <url>
 <loc>https://www.johancarlin.com/feature-bloat-in-pi-extensions.html</loc>
-<lastmod>2026-12-24T11:55:10+00:00</lastmod>
+<lastmod>2026-12-27T07:09:28+00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.8</priority>
 </url>
 
 <url>
 <loc>https://www.johancarlin.com/vibing-this-blog-back-to-life.html</loc>
-<lastmod>2026-12-24T11:55:10+00:00</lastmod>
+<lastmod>2026-12-27T07:09:28+00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.8</priority>
 </url>
@@ -89,21 +89,21 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://www.johancarlin.com/cloud-free-folder-syncing-with-unison.html</loc>
-<lastmod>2026-12-24T11:55:10+00:00</lastmod>
+<lastmod>2026-12-27T07:09:28+00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.8</priority>
 </url>
 
 <url>
 <loc>https://www.johancarlin.com/journal-club-estimating-the-dimensionality-of-neuronal-representations-during-cognitive-tasks.html</loc>
-<lastmod>2026-12-24T11:55:10+00:00</lastmod>
+<lastmod>2026-12-27T07:09:28+00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.8</priority>
 </url>
 
 <url>
 <loc>https://www.johancarlin.com/reproducible-scientific-python-setup-with-ana-conda.html</loc>
-<lastmod>2026-12-24T11:55:10+00:00</lastmod>
+<lastmod>2026-12-27T07:09:28+00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.8</priority>
 </url>
